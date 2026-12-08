@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Bsm352Odev2.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Ana Sayfa"
+    BackgroundColor="#1E1E1E"
+    Shell.BackgroundColor="#1E1E1E"
+    Shell.TitleColor="White">
+
+    <!-- Ortak Label stilleri -->
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="AdLabelStili" TargetType="Label">
+                <Setter Property="FontSize" Value="28" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="BilgiLabelStili" TargetType="Label">
+                <Setter Property="FontSize" Value="17" />
+                <Setter Property="TextColor" Value="#C8C8CC" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="VurguLabelStili" TargetType="Label">
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="#E07A16" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20" VerticalOptions="Center">
+
+            <!-- Kart -->
+            <Border BackgroundColor="#2D2D30" Stroke="#45454A" StrokeThickness="1" Padding="24">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="24" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="16">
+                    <!-- Yuvarlak cerceveli profil fotografi (Resources/Images/profil.jpg) -->
+                    <Border HeightRequest="160" WidthRequest="160" HorizontalOptions="Center"
+                            Stroke="#E07A16" StrokeThickness="4" Padding="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="80" />
+                        </Border.StrokeShape>
+                        <Image Source="profil.jpg" Aspect="AspectFill" />
+                    </Border>
+
+                    <!-- Ogrenci adi soyadi -->
+                    <Label Text="Arda CANBAZ" Style="{StaticResource AdLabelStili}" />
+
+                    <!-- Ogrenci numarasi -->
+                    <Label Text="Öğrenci No: 24010310016" Style="{StaticResource BilgiLabelStili}" />
+
+                    <BoxView HeightRequest="2" Color="#45454A" />
+
+                    <!-- Bolum bilgisi -->
+                    <Label Text="Bartın Üniversitesi - Bilgisayar Mühendisliği"
+                           Style="{StaticResource BilgiLabelStili}" />
+
+                    <Label Text="BSM352 Görsel Programlama - ÖDEV-2"
+                           Style="{StaticResource VurguLabelStili}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

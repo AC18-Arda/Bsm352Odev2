@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Bsm352Odev2.RenkSeciciPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Renk Seçici"
+    BackgroundColor="#1E1E1E"
+    Shell.BackgroundColor="#1E1E1E"
+    Shell.ForegroundColor="#E07A16"
+    Shell.TitleColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20">
+
+            <!-- Yuzen koyu kontrol paneli -->
+            <Border BackgroundColor="#2D2D30" Stroke="#52525B" StrokeThickness="1" Padding="20">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="16">
+
+                    <Label Text="Renk Seçici" TextColor="White" FontSize="22" FontAttributes="Bold"
+                           HorizontalTextAlignment="Center" />
+
+                    <!-- Kare onizleme kutusu -->
+                    <Border x:Name="brdOnizleme" HeightRequest="110" WidthRequest="110"
+                            HorizontalOptions="Center" Stroke="#52525B" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14" />
+                        </Border.StrokeShape>
+                    </Border>
+
+                    <!-- Hex kodu -->
+                    <Label x:Name="lblHex" Text="#E07A16" TextColor="White" FontSize="24"
+                           FontAttributes="Bold" HorizontalTextAlignment="Center" />
+
+                    <!-- RGB giris seridi -->
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" RowDefinitions="Auto,Auto" RowSpacing="2">
+                        <Label Grid.Column="0" Text="R" TextColor="#FF6B6B" HorizontalTextAlignment="Center" FontAttributes="Bold" />
+                        <Label Grid.Column="1" Text="G" TextColor="#4ADE80" HorizontalTextAlignment="Center" FontAttributes="Bold" />
+                        <Label Grid.Column="2" Text="B" TextColor="#60A5FA" HorizontalTextAlignment="Center" FontAttributes="Bold" />
+                        <Entry x:Name="txtRed" Grid.Row="1" Grid.Column="0" Text="224" Keyboard="Numeric" MaxLength="3"
+                               HorizontalTextAlignment="Center" TextColor="White" BackgroundColor="#1E1E1E" />
+                        <Entry x:Name="txtGreen" Grid.Row="1" Grid.Column="1" Text="122" Keyboard="Numeric" MaxLength="3"
+                               HorizontalTextAlignment="Center" TextColor="White" BackgroundColor="#1E1E1E" />
+                        <Entry x:Name="txtBlue" Grid.Row="1" Grid.Column="2" Text="22" Keyboard="Numeric" MaxLength="3"
+                               HorizontalTextAlignment="Center" TextColor="White" BackgroundColor="#1E1E1E" />
+                    </Grid>
+
+                    <!-- Kirmizi -->
+                    <Grid ColumnDefinitions="70,*,40" ColumnSpacing="6">
+                        <Label Text="Kırmızı" TextColor="#FF6B6B" VerticalOptions="Center" />
+                        <Slider x:Name="sldRed" Grid.Column="1" Minimum="0" Maximum="255" Value="224"
+                                MinimumTrackColor="#EF4444" ThumbColor="#EF4444" MaximumTrackColor="#52525B" />
+                        <Label x:Name="lblRedDeger" Grid.Column="2" Text="224" TextColor="White"
+                               VerticalOptions="Center" HorizontalTextAlignment="End" />
+                    </Grid>
+
+                    <!-- Yesil -->
+                    <Grid ColumnDefinitions="70,*,40" ColumnSpacing="6">
+                        <Label Text="Yeşil" TextColor="#4ADE80" VerticalOptions="Center" />
+                        <Slider x:Name="sldGreen" Grid.Column="1" Minimum="0" Maximum="255" Value="122"
+                                MinimumTrackColor="#22C55E" ThumbColor="#22C55E" MaximumTrackColor="#52525B" />
+                        <Label x:Name="lblGreenDeger" Grid.Column="2" Text="122" TextColor="White"
+                               VerticalOptions="Center" HorizontalTextAlignment="End" />
+                    </Grid>
+
+                    <!-- Mavi -->
+                    <Grid ColumnDefinitions="70,*,40" ColumnSpacing="6">
+                        <Label Text="Mavi" TextColor="#60A5FA" VerticalOptions="Center" />
+                        <Slider x:Name="sldBlue" Grid.Column="1" Minimum="0" Maximum="255" Value="22"
+                                MinimumTrackColor="#3B82F6" ThumbColor="#3B82F6" MaximumTrackColor="#52525B" />
+                        <Label x:Name="lblBlueDeger" Grid.Column="2" Text="22" TextColor="White"
+                               VerticalOptions="Center" HorizontalTextAlignment="End" />
+                    </Grid>
+
+                    <!-- Butonlar -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,6,0,0">
+                        <Button Grid.Column="0" Text="Kopyala" BackgroundColor="#3E3E42" TextColor="White"
+                                CornerRadius="12" HeightRequest="48" Clicked="BtnKopyala_Clicked" />
+                        <Button Grid.Column="1" Text="Rastgele Renk" BackgroundColor="#E07A16" TextColor="White"
+                                FontAttributes="Bold" CornerRadius="12" HeightRequest="48" Clicked="BtnRastgele_Clicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

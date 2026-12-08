@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Bsm352Odev2.VkiHesaplamaPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Vücut Kitle İndeksi"
+    BackgroundColor="#F4F7FA"
+    Shell.BackgroundColor="#003B73"
+    Shell.ForegroundColor="White"
+    Shell.TitleColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- Ust baslik karti -->
+            <Border BackgroundColor="#003B73" Padding="20" StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Vücut Kitle İndeksi" TextColor="White" FontSize="24" FontAttributes="Bold" />
+                    <Label Text="VKİ = Kilo / (Boy x Boy)" TextColor="#BFDBFE" FontSize="14" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Form karti -->
+            <Border BackgroundColor="White" Stroke="#E1E8F0" StrokeThickness="1" Padding="18">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="20">
+
+                    <!-- BOY -->
+                    <VerticalStackLayout Spacing="6">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label x:Name="lblBoy" Grid.Column="0" Text="Boyunuz: 165 cm"
+                                   TextColor="#003B73" FontSize="17" FontAttributes="Bold" VerticalOptions="Center" />
+                            <Border Grid.Column="1" BackgroundColor="#EBF5FF" Stroke="#BFDBFE" StrokeThickness="1" Padding="6,0">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10" />
+                                </Border.StrokeShape>
+                                <Entry x:Name="txtBoy" Text="165" WidthRequest="70" Keyboard="Numeric" MaxLength="6"
+                                       HorizontalTextAlignment="Center" TextColor="#003B73" />
+                            </Border>
+                        </Grid>
+                        <Slider x:Name="sldBoy" Minimum="100" Maximum="220" Value="165"
+                                MinimumTrackColor="#0072CE" ThumbColor="#0072CE" MaximumTrackColor="#CBD5E1" />
+                    </VerticalStackLayout>
+
+                    <!-- KILO -->
+                    <VerticalStackLayout Spacing="6">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label x:Name="lblKilo" Grid.Column="0" Text="Kilonuz: 65 kg"
+                                   TextColor="#003B73" FontSize="17" FontAttributes="Bold" VerticalOptions="Center" />
+                            <Border Grid.Column="1" BackgroundColor="#EBF5FF" Stroke="#BFDBFE" StrokeThickness="1" Padding="6,0">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10" />
+                                </Border.StrokeShape>
+                                <Entry x:Name="txtKilo" Text="65" WidthRequest="70" Keyboard="Numeric" MaxLength="6"
+                                       HorizontalTextAlignment="Center" TextColor="#003B73" />
+                            </Border>
+                        </Grid>
+                        <Slider x:Name="sldKilo" Minimum="30" Maximum="200" Value="65"
+                                MinimumTrackColor="#0072CE" ThumbColor="#0072CE" MaximumTrackColor="#CBD5E1" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Sonuc karti -->
+            <Border BackgroundColor="White" Stroke="#E1E8F0" StrokeThickness="1" Padding="18">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Label Text="VKİ Değeriniz" TextColor="#64748B" HorizontalTextAlignment="Center" />
+                    <Label x:Name="lblVki" Text="0.00" FontSize="44" FontAttributes="Bold"
+                           TextColor="#003B73" HorizontalTextAlignment="Center" />
+                    <!-- Renkli durum rozeti -->
+                    <Border x:Name="brdDurum" BackgroundColor="#16A34A" Padding="16,8" StrokeThickness="0"
+                            HorizontalOptions="Center">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="20" />
+                        </Border.StrokeShape>
+                        <Label x:Name="lblDurum" Text="-" TextColor="White" FontAttributes="Bold"
+                               HorizontalTextAlignment="Center" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

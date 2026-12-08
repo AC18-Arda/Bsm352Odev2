@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Uygulamanin ana iskeleti: Flyout (yan) menulu Shell -->
+<Shell
+    x:Class="Bsm352Odev2.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Bsm352Odev2"
+    Shell.FlyoutBehavior="Flyout"
+    FlyoutBackgroundColor="#252526"
+    Shell.BackgroundColor="#1E1E1E"
+    Shell.ForegroundColor="#E07A16"
+    Shell.TitleColor="White">
+
+    <!-- Flyout menu ogelerinin koyu tema gorunumu -->
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid HeightRequest="54" ColumnDefinitions="6,*">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup Name="CommonStates">
+                            <VisualState Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState Name="Selected">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="#3A3A3D" />
+                                    <Setter TargetName="vurgu" Property="BoxView.Color" Value="#E07A16" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+                <BoxView x:Name="vurgu" Grid.Column="0" Color="Transparent" />
+                <Label Grid.Column="1" Text="{Binding Title}" TextColor="#E5E5E5"
+                       FontSize="16" VerticalOptions="Center" Margin="16,0,0,0" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <!-- 4 sayfa: ilk sayfa (Ana Sayfa) uygulama acilisinda gorunur -->
+    <ShellContent Title="Ana Sayfa" Route="MainPage" ContentTemplate="{DataTemplate local:MainPage}" />
+    <ShellContent Title="Kredi Hesaplama" Route="KrediHesaplamaPage" ContentTemplate="{DataTemplate local:KrediHesaplamaPage}" />
+    <ShellContent Title="Vücut Kitle İndeksi" Route="VkiHesaplamaPage" ContentTemplate="{DataTemplate local:VkiHesaplamaPage}" />
+    <ShellContent Title="Renk Seçici" Route="RenkSeciciPage" ContentTemplate="{DataTemplate local:RenkSeciciPage}" />
+</Shell>
